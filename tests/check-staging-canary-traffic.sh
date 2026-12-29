@@ -23,6 +23,7 @@ spec = metric['provider']['job']['spec']
 args = {a['name']: a['value'] for a in template['spec']['args']}
 assert args['target-url'] == 'http://java-fawkes-path', args
 assert int(args['seconds']) >= 210, 'ends before the third error-rate measurement'
+assert args['paths'] == '/api/health /actuator/health/readiness', 'paths this service does not serve only return 404: %s' % args['paths']
 assert spec['activeDeadlineSeconds'] > int(args['seconds']), 'the Job would be killed before it finishes'
 assert spec['template']['metadata']['labels']['app'] != 'java-fawkes-path', 'the Service would send traffic to the Job'
 " <<< "$out"; then echo "PASS [$dir] synthetic traffic is staging only"; else echo "FAIL [$dir] synthetic traffic is staging only"; fail=1; fi

@@ -15,7 +15,7 @@ spec:
     - name: target-url
       value: http://java-fawkes-path
     - name: paths
-      value: "/ /health"
+      value: "/api/health /actuator/health/readiness"
     # Past the error-rate check's last measurement, 210 s after the rollout starts.
     - name: seconds
       value: "240"
