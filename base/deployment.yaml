@@ -63,6 +63,10 @@ spec:
             value: java-fawkes-path
           - name: namespace
             value: fawkes
+          # The error-rate query reads this revision's pods only (uFawkes/fawkes#3936).
+          - name: canary-hash
+            valueFrom:
+              podTemplateHashValue: Latest
       steps:
         - setWeight: 50
         - pause:
